@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>米契爾的AIGC — AI 生成影像與短片放映室</title>
+  <meta name="description" content="米契爾的AIGC 個人影像作品集與放映空間，收錄生成式 AI 短片、視覺實驗、創作筆記與 Prompt 工作流，支援本機影片上傳預覽與 YouTube / Vimeo / MP4 連結嵌入。" />
+  <meta property="og:title" content="米契爾的AIGC — AI 生成影像與短片放映室" />
+  <meta property="og:description" content="以電影語言與生成式 AI 構築的個人影音放映室。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mitchell038940-cmd.github.io/mitchell-aigc/" />
+  <meta property="og:image" content="https://mitchell038940-cmd.github.io/mitchell-aigc/assets/hero.jpg" />
+  <link rel="canonical" href="https://mitchell038940-cmd.github.io/mitchell-aigc/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f0e0d'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23cfa862'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="米契爾的AIGC 首頁">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-zh">米契爾的AIGC</span>
+        <span class="brand-en">Screening Room</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="主導覽">
+        <a href="#works" class="nav-link">精選放映</a>
+        <a href="#upload-studio" class="nav-link">上傳管理</a>
+        <a href="#about" class="nav-link">創作理念</a>
+        <a href="#contact" class="nav-link">聯絡合作</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="navUploadBtn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          <span class="btn-upload-label">新增影片</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="開啟選單" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Screening Feature -->
+    <section class="hero" aria-label="精選主打作品">
+      <div class="hero-media">
+        <img src="assets/hero.jpg" alt="光井之間的靜謐水泥空間與斜射金光" />
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div>
+          <p class="hero-kicker">Mitchell's AI Cinema · 2026</p>
+          <h1 class="hero-title">米契爾的AIGC</h1>
+          <p class="hero-subtitle">
+            在光影、語言與演算法之間，將腦海中的分鏡具象化為會呼吸的動態影像。這裡收錄我的 AI 短片實驗、視覺概念與幕後 Prompt 紀錄。
+          </p>
+          <div class="hero-cta">
+            <button type="button" class="btn btn-primary" id="heroWatchBtn">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              立即放映主打作
+            </button>
+            <a href="#works" class="btn btn-outline">瀏覽全部作品</a>
+          </div>
+        </div>
+
+        <aside class="hero-feature-meta" aria-label="主打作品資訊">
+          <p class="feature-label">Now Showing · 01</p>
+          <h2 class="feature-name">光井之間 Oculus</h2>
+          <div class="feature-specs">
+            <span>實驗美學</span>
+            <span>01:48</span>
+            <span>Veo 3 · Midjourney</span>
+          </div>
+          <button type="button" class="feature-play-link" id="heroMetaPlayBtn">
+            查看創作筆記與放映
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Works Gallery -->
+    <section class="section" id="works" aria-labelledby="worksHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Archive &amp; Reels</p>
+            <h2 class="section-title" id="worksHeading">精選影像作品</h2>
+          </div>
+          <p style="color: var(--ink-muted); font-size: 0.9rem; max-width: 360px;">
+            點選任一作品開啟暗房放映模式，可檢視使用的 AI 模型、畫面比例與完整 Prompt 紀錄。
+          </p>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="作品分類篩選"></div>
+          <div class="toolbar-right">
+            <label class="search-box">
+              <span class="sr-only">搜尋作品</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-3.5-3.5"/>
+              </svg>
+              <input type="search" id="searchInput" class="search-input" placeholder="搜尋片名、模型或關鍵字…" />
+            </label>
+            <select id="sortSelect" class="sort-select" aria-label="排序方式">
+              <option value="newest">最新上架</option>
+              <option value="duration">依片長排序</option>
+              <option value="title">依片名排序</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="gallery-grid editorial-layout" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Upload & Archive Studio Strip -->
+    <section class="upload-strip" id="upload-studio" aria-labelledby="studioHeading">
+      <div class="container upload-strip-inner">
+        <div>
+          <p class="section-eyebrow" style="margin-bottom: 6px;">Creator Studio</p>
+          <h2 class="upload-strip-title" id="studioHeading">放上你的下一支 AIGC 影片</h2>
+          <p class="upload-strip-copy">
+            支援拖曳上傳本機 MP4 / WebM / MOV 影片即時預覽（自動擷取封面與片長），也可貼上 YouTube、Vimeo 或 Cloudflare R2 直連網址永久保存於瀏覽器作品清單。
+          </p>
+        </div>
+        <div class="upload-strip-actions">
+          <button type="button" class="btn btn-primary" id="stripUploadLocalBtn">上傳本機影片</button>
+          <button type="button" class="btn btn-outline" id="stripEmbedUrlBtn">嵌入影片連結</button>
+          <button type="button" class="btn btn-ghost" id="exportJsonBtn" title="匯出 works.json 備份">匯出清單</button>
+          <button type="button" class="btn btn-ghost" id="importJsonBtn" title="匯入 works.json">匯入清單</button>
+          <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Workflow -->
+    <section class="section" id="about" aria-labelledby="aboutHeading">
+      <div class="container about-grid">
+        <div>
+          <p class="section-eyebrow">About Mitchell</p>
+          <h2 class="section-title" id="aboutHeading" style="margin-bottom: 22px;">用導演的眼光，駕馭生成式工具</h2>
+          <p class="about-lead">
+            AI 不是用來取代敘事，而是讓獨立創作者一個人就能搭建出夢想中的攝影棚、場景與光影。
+          </p>
+          <p class="about-body">
+            嗨，我是米契爾。這個網站是我整理 AIGC 影音實驗的私人放映室。每一支短片都從一個靜止的畫面情緒出發，透過反覆調校關鍵影格、鏡頭運動與聲音節奏，最後在剪輯台上拼湊出完整的故事氛圍。
+          </p>
+          <div class="stat-row">
+            <div>
+              <div class="stat-num" id="statWorksCount">6</div>
+              <div class="stat-label">收錄影像作品</div>
+            </div>
+            <div>
+              <div class="stat-num">4K</div>
+              <div class="stat-label">母帶輸出規格</div>
+            </div>
+            <div>
+              <div class="stat-num">2026</div>
+              <div class="stat-label">持續更新創作</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="workflow-list" aria-label="創作流程">
+          <div class="workflow-item">
+            <span class="workflow-num">01</span>
+            <div>
+              <h3 class="workflow-title">視覺定調與關鍵影格</h3>
+              <p class="workflow-desc">先確立色調、鏡頭焦段與光影語言，使用 Midjourney / Flux 產出一致的風格參考與首尾幀。</p>
+            </div>
+          </div>
+          <div class="workflow-item">
+            <span class="workflow-num">02</span>
+            <div>
+              <h3 class="workflow-title">動態生成與運鏡控制</h3>
+              <p class="workflow-desc">依據鏡頭情緒搭配 Sora、Veo、Kling 或 Runway，精準控制推軌、慢動作與物理光影變化。</p>
+            </div>
+          </div>
+          <div class="workflow-item">
+            <span class="workflow-num">03</span>
+            <div>
+              <h3 class="workflow-title">剪輯、調色與聲音設計</h3>
+              <p class="workflow-desc">將生成片段帶入剪輯軟體重新編排節奏，補上環境音效、底片顆粒與配樂，讓畫面真正成立。</p>
+            </div>
+          </div>
+          <div class="workflow-item">
+            <span class="workflow-num">04</span>
+            <div>
+              <h3 class="workflow-title">放映與公開上線</h3>
+              <p class="workflow-desc">影片上傳至 YouTube 或雲端儲存（如 Cloudflare R2），只需貼上連結即可在本站即時同步放映。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer / Contact -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="section-eyebrow">Contact</p>
+          <h2 class="footer-heading">一起拍點不一樣的影像</h2>
+          <p class="footer-sub">
+            歡迎交流 AIGC 創作心法、品牌視覺概念短片合作，或單純聊聊你最喜歡的一支作品。
+          </p>
+          <button type="button" class="btn btn-outline btn-sm" id="copyEmailBtn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            複製合作信箱（可自行替換）
+          </button>
+        </div>
+
+        <div class="contact-links">
+          <a href="#works" class="contact-link">
+            <span>YouTube</span>
+            <strong>@mitchell-aigc ↗</strong>
+          </a>
+          <a href="#works" class="contact-link">
+            <span>Instagram</span>
+            <strong>@mitchell.aigc ↗</strong>
+          </a>
+          <a href="#upload-studio" class="contact-link">
+            <span>Hosting</span>
+            <strong>GitHub Pages / Vercel Ready</strong>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 米契爾的AIGC. All Rights Reserved.</span>
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <button type="button" class="btn btn-ghost btn-sm" id="resetDemoBtn" style="padding: 4px 8px; font-size: 0.78rem;">重置預設範例</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Screening Player Modal -->
+  <div class="modal-backdrop" id="playerModal" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
+    <div class="modal-panel player-panel">
+      <button type="button" class="modal-close" id="closePlayerBtn" aria-label="關閉放映室">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="stage-wrap" id="playerStage"></div>
+
+      <div class="player-info">
+        <div>
+          <div class="player-title-row">
+            <h3 class="player-title" id="playerTitle"></h3>
+            <span class="film-cat" id="playerCat" style="font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.1em;"></span>
+          </div>
+          <p class="player-desc" id="playerDesc"></p>
+
+          <div class="prompt-box" id="playerPromptBox">
+            <div class="prompt-head">
+              <span>Prompt 提示詞紀錄</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="copyPromptBtn" style="padding: 2px 8px; font-size: 0.72rem;">複製</button>
+            </div>
+            <p class="prompt-text" id="playerPrompt"></p>
+          </div>
+        </div>
+
+        <aside class="player-side">
+          <dl class="meta-dl" id="playerMetaList"></dl>
+          <div class="film-tools" id="playerTools"></div>
+
+          <div class="player-nav-row">
+            <button type="button" class="btn btn-outline btn-sm" id="prevFilmBtn">← 上一部</button>
+            <button type="button" class="btn btn-outline btn-sm" id="nextFilmBtn">下一部 →</button>
+            <button type="button" class="btn btn-danger btn-sm" id="deleteFilmBtn" style="margin-left: auto;">移除</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload / Embed Video Modal -->
+  <div class="modal-backdrop" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle">
+    <div class="modal-panel upload-panel">
+      <button type="button" class="modal-close" id="closeUploadBtn" aria-label="關閉上傳視窗">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="modal-header">
+        <h3 class="modal-title" id="uploadModalTitle">新增影片作品</h3>
+        <p class="modal-subtitle">選擇從電腦直接上傳預覽，或嵌入外部影片網址。</p>
+      </div>
+
+      <div class="mode-tabs" role="tablist">
+        <button type="button" class="mode-tab active" data-mode="local" id="tabLocalMode" role="tab" aria-selected="true">上傳本機影片檔案</button>
+        <button type="button" class="mode-tab" data-mode="url" id="tabUrlMode" role="tab" aria-selected="false">嵌入 YouTube / 網址</button>
+      </div>
+
+      <form id="uploadForm">
+        <!-- Local File Mode -->
+        <div id="localModeFields">
+          <div class="dropzone" id="videoDropzone" tabindex="0" role="button" aria-label="拖曳或點擊選擇影片檔案">
+            <input type="file" id="videoFileInput" accept="video/mp4,video/webm,video/quicktime,video/*" hidden />
+            <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <p class="dropzone-title">拖曳影片到這裡，或點擊選擇檔案</p>
+            <p class="dropzone-hint">支援 MP4、WebM、MOV 格式；會自動讀取片長並擷取畫面作為封面</p>
+          </div>
+
+          <div class="file-preview-bar" id="filePreviewBar">
+            <img id="filePreviewThumb" class="file-preview-thumb" alt="自動擷取的影片封面" />
+            <div class="file-preview-info">
+              <div class="file-preview-name" id="filePreviewName"></div>
+              <div class="file-preview-meta" id="filePreviewMeta"></div>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="clearFileBtn">重選</button>
+          </div>
+
+          <div class="note-banner">
+            提醒：靜態網站的「本機上傳」會在目前瀏覽器立即播放預覽；若要讓網路上所有訪客都能永久觀看，建議先上傳至 YouTube（可設為不公開）或 Cloudflare R2，再使用「嵌入網址」模式。
+          </div>
+        </div>
+
+        <!-- External URL Mode -->
+        <div id="urlModeFields" hidden>
+          <div class="form-group">
+            <label class="form-label" for="videoUrlInput">影片連結（支援 YouTube、Vimeo 或 .mp4 直連網址）*</label>
+            <input type="url" id="videoUrlInput" class="form-control" placeholder="https://www.youtube.com/watch?v=... 或 https://.../video.mp4" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="coverUrlInput">自訂封面圖片網址（選填，YouTube 連結可自動抓取）</label>
+            <input type="url" id="coverUrlInput" class="form-control" placeholder="https://.../poster.jpg" />
+          </div>
+        </div>
+
+        <!-- Shared Metadata -->
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label" for="workTitleInput">作品名稱 *</label>
+            <input type="text" id="workTitleInput" class="form-control" placeholder="例如：雨夜霓虹漫步 Neon Rain" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="workCategoryInput">作品分類</label>
+            <select id="workCategoryInput" class="form-control">
+              <option value="敘事短片">敘事短片</option>
+              <option value="科幻探索">科幻探索</option>
+              <option value="實驗美學">實驗美學</option>
+              <option value="商業概念">商業概念</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="workDurationInput">片長（例如 01:30）</label>
+            <input type="text" id="workDurationInput" class="form-control" placeholder="01:15" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="workToolsInput">使用 AI 模型（逗號分隔）</label>
+            <input type="text" id="workToolsInput" class="form-control" placeholder="Veo 3, Kling, Midjourney" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="workAspectInput">畫面比例</label>
+            <select id="workAspectInput" class="form-control">
+              <option value="16:9">16:9（電影橫幅）</option>
+              <option value="2.39:1">2.39:1（寬銀幕）</option>
+              <option value="9:16">9:16（直式短影音）</option>
+              <option value="1:1">1:1（方形）</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label" for="workDescInput">創作簡介</label>
+            <textarea id="workDescInput" class="form-control" placeholder="描述這支影片的靈感來源、運鏡節奏或想傳達的情緒…"></textarea>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label" for="workPromptInput">Prompt 提示詞（選填）</label>
+            <textarea id="workPromptInput" class="form-control" placeholder="紀錄關鍵畫面或影片生成的提示詞，方便日後回顧與分享…"></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" id="cancelUploadBtn">取消</button>
+          <button type="submit" class="btn btn-primary" id="submitUploadBtn">發佈至放映室</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mitchell038940-cmd.github.io/mitchell-aigc/sitemap.xml
